@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Contact — Jamie Matthews</title>
+        <meta name="description" content="Get in touch with Jamie Matthews." />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --ink: #1c1917;
+                --ink-secondary: #57534e;
+                --ink-tertiary: #78716c;
+                --cream: #faf8f5;
+                --warm-white: #fdfcfb;
+                --accent: #c2410c;
+                --accent-soft: #ea580c;
+                --accent-bg: #fff7ed;
+                --border: #e7e5e0;
+                --border-light: #f0ede8;
+                --font-display: "Newsreader", Georgia, serif;
+                --font-body: "DM Sans", -apple-system, sans-serif;
+                --max-width: 1080px;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            body {
+                font-family: var(--font-body);
+                font-size: 16px;
+                line-height: 1.7;
+                color: var(--ink);
+                background: var(--cream);
+                overflow-x: hidden;
+                position: relative;
+                min-height: 100vh;
+            }
+
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0.3;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+                background-repeat: repeat;
+                background-size: 256px 256px;
+            }
+
+            body > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            ::selection {
+                background: var(--accent-bg);
+                color: var(--accent);
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+
+            .container {
+                max-width: var(--max-width);
+                margin: 0 auto;
+                padding: 0 clamp(20px, 4vw, 48px);
+            }
+
+            /* ---- NAV ---- */
+            .site-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                background: rgba(250, 248, 245, 0.85);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--border-light);
+                transition: box-shadow 0.3s ease;
+            }
+            .site-nav.scrolled {
+                box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+            }
+
+            .nav-inner {
+                max-width: var(--max-width);
+                margin: 0 auto;
+                padding: 0 clamp(20px, 4vw, 48px);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 64px;
+            }
+            .nav-name {
+                font-family: var(--font-display);
+                font-weight: 500;
+                font-size: 1.1rem;
+                letter-spacing: -0.01em;
+            }
+            .nav-links {
+                display: flex;
+                gap: 32px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--ink-secondary);
+                transition: color 0.2s ease;
+                letter-spacing: 0.01em;
+            }
+            .nav-links a:hover {
+                color: var(--ink);
+            }
+
+            /* ---- CONTACT ---- */
+            .contact-section {
+                padding-top: clamp(120px, 16vw, 200px);
+                padding-bottom: clamp(80px, 10vw, 140px);
+            }
+
+            .section-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--ink-tertiary);
+                margin-bottom: 12px;
+                opacity: 0;
+                animation: fadeUp 0.5s ease 0.05s forwards;
+            }
+
+            .contact-heading {
+                font-family: var(--font-display);
+                font-size: clamp(2rem, 4vw, 3rem);
+                font-weight: 400;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                margin-bottom: 48px;
+                opacity: 0;
+                animation: fadeUp 0.6s ease 0.1s forwards;
+            }
+
+            .contact-items {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                opacity: 0;
+                animation: fadeUp 0.6s ease 0.2s forwards;
+            }
+
+            .contact-item {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding: 24px 0;
+                border-bottom: 1px solid var(--border-light);
+                transition: opacity 0.15s ease;
+            }
+            .contact-item:first-child {
+                border-top: 1px solid var(--border-light);
+            }
+            .contact-item:hover {
+                opacity: 0.75;
+            }
+
+            .contact-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                background: var(--accent-bg);
+                color: var(--accent);
+            }
+            .contact-icon svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .contact-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--ink-tertiary);
+                margin-bottom: 2px;
+            }
+            .contact-value {
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                font-weight: 500;
+                color: var(--ink);
+            }
+            .contact-value a {
+                color: inherit;
+                transition: color 0.2s ease;
+            }
+            .contact-value a:hover {
+                color: var(--accent);
+            }
+
+            .contact-arrow {
+                margin-left: auto;
+                color: var(--ink-tertiary);
+                flex-shrink: 0;
+                transition: transform 0.2s ease;
+            }
+            .contact-arrow svg {
+                width: 16px;
+                height: 16px;
+                display: block;
+            }
+            .contact-item:hover .contact-arrow {
+                transform: translateX(3px);
+            }
+
+            /* ---- FOOTER ---- */
+            .site-footer {
+                border-top: 1px solid var(--border);
+                padding: 40px 0;
+            }
+            .footer-inner {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .footer-name {
+                font-family: var(--font-display);
+                font-weight: 500;
+                font-size: 0.95rem;
+            }
+            .footer-links {
+                display: flex;
+                gap: 24px;
+                list-style: none;
+            }
+            .footer-links a {
+                font-size: 0.85rem;
+                color: var(--ink-secondary);
+                transition: color 0.2s ease;
+            }
+            .footer-links a:hover {
+                color: var(--ink);
+            }
+
+            /* ---- ANIMATIONS ---- */
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            @media (max-width: 600px) {
+                .nav-links {
+                    gap: 20px;
+                }
+                .nav-links a {
+                    font-size: 0.8rem;
+                }
+                .footer-inner {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="site-nav" id="siteNav">
+            <div class="nav-inner">
+                <a href="/" class="nav-name">Jamie Matthews</a>
+                <ul class="nav-links">
+                    <li>
+                        <a
+                            href="https://github.com/JamieM0"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub</a
+                        >
+                    </li>
+                    <li><a href="./contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main>
+            <section class="contact-section container">
+                <div class="section-label">Contact</div>
+                <h1 class="contact-heading">Get in touch</h1>
+
+                <div class="contact-items">
+                    <a class="contact-item" href="mailto:jamie@jmatthews.uk">
+                        <div class="contact-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <rect
+                                    x="2"
+                                    y="4"
+                                    width="20"
+                                    height="16"
+                                    rx="2"
+                                ></rect>
+                                <path
+                                    d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                                ></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">jamie@jmatthews.uk</div>
+                        </div>
+                        <div class="contact-arrow">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+
+                    <a
+                        class="contact-item"
+                        href="https://x.com/JamieMatthews0"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <div class="contact-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M4 4l16 16M4 20L20 4"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="contact-label">X/Twitter</div>
+                            <div class="contact-value">@JamieMatthews0</div>
+                        </div>
+                        <div class="contact-arrow">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-inner">
+                    <span class="footer-name">Jamie Matthews</span>
+                    <ul class="footer-links">
+                        <li>
+                            <a
+                                href="https://getperspectives.app"
+                                target="_blank"
+                                rel="noopener"
+                                >Perspectives</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://blog.jmatthews.uk"
+                                target="_blank"
+                                rel="noopener"
+                                >Blog</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/JamieM0"
+                                target="_blank"
+                                rel="noopener"
+                                >GitHub</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            const nav = document.getElementById("siteNav");
+            window.addEventListener(
+                "scroll",
+                () => {
+                    nav.classList.toggle("scrolled", window.scrollY > 10);
+                },
+                { passive: true },
+            );
+        </script>
+    </body>
+</html>

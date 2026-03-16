@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Jamie Matthews</title>
+        <meta
+            name="description"
+            content="Three projects in AI analysis, forecasting, and user-controlled personal context."
+        />
+        <meta property="og:title" content="Jamie Matthews" />
+        <meta
+            property="og:description"
+            content="Three projects in AI analysis, forecasting, and user-controlled personal context."
+        />
+        <meta property="og:url" content="https://jmatthews.uk" />
+        <meta property="og:type" content="website" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+        <style>
+            :root {
+                --ink: #1c1917;
+                --ink-secondary: #57534e;
+                --ink-tertiary: #78716c;
+                --cream: #faf8f5;
+                --warm-white: #fdfcfb;
+                --accent: #c2410c;
+                --accent-soft: #ea580c;
+                --accent-bg: #fff7ed;
+                --border: #e7e5e0;
+                --border-light: #f0ede8;
+                --font-display: "Newsreader", Georgia, serif;
+                --font-body: "DM Sans", -apple-system, sans-serif;
+                --max-width: 1080px;
+                --section-gap: clamp(80px, 10vw, 140px);
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+                margin: 0;
+                padding: 0;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            body {
+                font-family: var(--font-body);
+                font-size: 16px;
+                line-height: 1.7;
+                color: var(--ink);
+                background: var(--cream);
+                overflow-x: hidden;
+                position: relative;
+            }
+
+            /* Fine grain texture overlay */
+            body::before {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                pointer-events: none;
+                z-index: 0;
+                opacity: 0.3;
+                background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+                background-repeat: repeat;
+                background-size: 256px 256px;
+            }
+
+            body > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            ::selection {
+                background: var(--accent-bg);
+                color: var(--accent);
+            }
+            a {
+                color: inherit;
+                text-decoration: none;
+            }
+            img {
+                max-width: 100%;
+                display: block;
+            }
+
+            .container {
+                max-width: var(--max-width);
+                margin: 0 auto;
+                padding: 0 clamp(20px, 4vw, 48px);
+            }
+
+            /* ---- NAV ---- */
+            .site-nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                background: rgba(250, 248, 245, 0.85);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border-bottom: 1px solid var(--border-light);
+                transition: box-shadow 0.3s ease;
+            }
+            .site-nav.scrolled {
+                box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+            }
+
+            .nav-inner {
+                max-width: var(--max-width);
+                margin: 0 auto;
+                padding: 0 clamp(20px, 4vw, 48px);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                height: 64px;
+            }
+            .nav-name {
+                font-family: var(--font-display);
+                font-weight: 500;
+                font-size: 1.1rem;
+                letter-spacing: -0.01em;
+            }
+            .nav-links {
+                display: flex;
+                gap: 32px;
+                list-style: none;
+            }
+            .nav-links a {
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--ink-secondary);
+                transition: color 0.2s ease;
+                letter-spacing: 0.01em;
+            }
+            .nav-links a:hover {
+                color: var(--ink);
+            }
+
+            /* ---- HERO ---- */
+            .hero {
+                padding-top: clamp(120px, 16vw, 200px);
+                padding-bottom: var(--section-gap);
+            }
+            .hero-title {
+                font-family: var(--font-display);
+                font-size: clamp(2.2rem, 5vw, 3.6rem);
+                font-weight: 400;
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+                max-width: 780px;
+                margin-bottom: 28px;
+                opacity: 0;
+                animation: fadeUp 0.6s ease 0.05s forwards;
+            }
+            .hero-title em {
+                font-style: italic;
+                color: var(--accent-soft);
+            }
+            .hero-description {
+                font-size: 1.125rem;
+                line-height: 1.75;
+                color: var(--ink-secondary);
+                max-width: 600px;
+                opacity: 0;
+                animation: fadeUp 0.6s ease 0.15s forwards;
+            }
+
+            /* ---- SECTIONS ---- */
+            .section {
+                padding-bottom: var(--section-gap);
+            }
+            .section-label {
+                font-size: 0.75rem;
+                font-weight: 600;
+                letter-spacing: 0.14em;
+                text-transform: uppercase;
+                color: var(--ink-tertiary);
+                margin-bottom: 12px;
+            }
+            .section-heading {
+                font-family: var(--font-display);
+                font-size: clamp(1.6rem, 3vw, 2.2rem);
+                font-weight: 400;
+                line-height: 1.25;
+                letter-spacing: -0.015em;
+                margin-bottom: 20px;
+            }
+
+            /* ---- PROJECT CARDS ---- */
+            .projects-grid {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .project-card {
+                background: var(--warm-white);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: clamp(28px, 4vw, 40px);
+                transition:
+                    transform 0.25s ease,
+                    box-shadow 0.25s ease,
+                    border-color 0.25s ease;
+            }
+            .project-card:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+                border-color: var(--border);
+            }
+
+            .project-name {
+                font-family: var(--font-display);
+                font-size: 1.35rem;
+                font-weight: 500;
+                letter-spacing: -0.01em;
+                margin-bottom: 12px;
+            }
+            .project-name a {
+                color: inherit;
+                text-decoration: none;
+            }
+            .project-tagline {
+                font-family: var(--font-display);
+                font-style: italic;
+                font-size: 1.05rem;
+                color: var(--ink-secondary);
+                margin-bottom: 16px;
+                line-height: 1.5;
+            }
+            .project-description {
+                font-size: 0.95rem;
+                line-height: 1.75;
+                color: var(--ink-secondary);
+                margin-bottom: 20px;
+            }
+            .project-description p + p {
+                margin-top: 12px;
+            }
+
+            .project-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--accent);
+                transition: gap 0.2s ease;
+            }
+            .project-link:hover {
+                gap: 10px;
+            }
+            .project-link svg {
+                width: 14px;
+                height: 14px;
+                transition: transform 0.2s ease;
+            }
+            .project-link:hover svg {
+                transform: translateX(2px);
+            }
+
+            /* ---- VISION / THESIS ---- */
+            .thesis {
+                padding-bottom: var(--section-gap);
+            }
+            .thesis-content {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            .thesis-text {
+                max-width: 620px;
+            }
+            .thesis-text p {
+                font-size: 1.05rem;
+                line-height: 1.8;
+                color: var(--ink-secondary);
+            }
+            .thesis-text p + p {
+                margin-top: 16px;
+            }
+            .thesis-text strong {
+                color: var(--ink);
+                font-weight: 500;
+            }
+
+            .connection-diagram {
+                background: var(--warm-white);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                padding: clamp(28px, 4vw, 40px);
+            }
+            .connection-title {
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                font-weight: 500;
+                margin-bottom: 28px;
+            }
+            .connection-layer {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding: 18px 0;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .connection-layer:last-child {
+                border-bottom: none;
+            }
+
+            .layer-indicator {
+                width: 36px;
+                height: 36px;
+                border-radius: 8px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                background: var(--accent-bg);
+                color: var(--accent);
+            }
+            .layer-indicator svg {
+                width: 18px;
+                height: 18px;
+            }
+            .layer-indicator i {
+                font-size: 22px;
+                line-height: 1;
+            }
+
+            .layer-project {
+                font-size: 0.8rem;
+                font-weight: 600;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                margin-bottom: 2px;
+                color: var(--ink);
+            }
+            .layer-description {
+                font-size: 0.9rem;
+                color: var(--ink-secondary);
+                line-height: 1.5;
+            }
+
+            /* ---- PRINCIPLES ---- */
+            .principles-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+            }
+            @media (max-width: 600px) {
+                .principles-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            .principle {
+                padding: 28px;
+                background: var(--warm-white);
+                border: 1px solid var(--border);
+                border-radius: 12px;
+                transition:
+                    transform 0.25s ease,
+                    box-shadow 0.25s ease,
+                    border-color 0.25s ease;
+            }
+            .principle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+                border-color: var(--border);
+            }
+            .principle-icon {
+                width: 40px;
+                height: 40px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-bottom: 16px;
+                background: var(--cream);
+                color: var(--ink-secondary);
+            }
+            .principle-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+            .principle-title {
+                font-family: var(--font-display);
+                font-size: 1.1rem;
+                font-weight: 500;
+                margin-bottom: 8px;
+            }
+            .principle-text {
+                font-size: 0.9rem;
+                line-height: 1.7;
+                color: var(--ink-secondary);
+            }
+
+            /* ---- WRITING / BLOG ---- */
+            .writing-section {
+                padding-bottom: var(--section-gap);
+            }
+            .writing-list {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .writing-item {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 16px;
+                padding: 20px 0;
+                border-bottom: 1px solid var(--border-light);
+                transition: opacity 0.15s ease;
+            }
+            .writing-item:first-child {
+                padding-top: 0;
+            }
+            .writing-item:hover {
+                opacity: 0.75;
+            }
+
+            .writing-item-info {
+                flex: 1;
+                min-width: 0;
+            }
+            .writing-item-title {
+                font-family: var(--font-display);
+                font-weight: 500;
+                font-size: 1rem;
+                line-height: 1.4;
+                margin-bottom: 4px;
+                color: var(--ink);
+            }
+            .writing-item-meta {
+                font-size: 0.8rem;
+                color: var(--ink-tertiary);
+            }
+            .writing-item svg {
+                width: 14px;
+                height: 14px;
+                color: var(--ink-tertiary);
+                flex-shrink: 0;
+                margin-top: 4px;
+                transition: transform 0.2s ease;
+            }
+            .writing-item:hover svg {
+                transform: translateX(3px);
+            }
+
+            .writing-load-more {
+                margin-top: 20px;
+                display: none;
+            }
+            .writing-load-more button {
+                font-family: var(--font-body);
+                font-size: 0.875rem;
+                font-weight: 500;
+                color: var(--ink-secondary);
+                background: none;
+                border: 1px solid var(--border);
+                border-radius: 8px;
+                padding: 10px 20px;
+                cursor: pointer;
+                transition:
+                    border-color 0.2s ease,
+                    color 0.2s ease;
+            }
+            .writing-load-more button:hover {
+                border-color: var(--ink-tertiary);
+                color: var(--ink);
+            }
+            .writing-load-more button:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+
+            .writing-empty,
+            .writing-error {
+                font-size: 0.9rem;
+                color: var(--ink-tertiary);
+                padding: 20px 0;
+            }
+            .writing-error a {
+                text-decoration: underline;
+            }
+
+            .writing-skeleton {
+                padding: 20px 0;
+                border-bottom: 1px solid var(--border-light);
+            }
+            .writing-skeleton:first-child {
+                padding-top: 0;
+            }
+            .skeleton-line {
+                height: 14px;
+                border-radius: 4px;
+                background: var(--border-light);
+                animation: pulse 1.5s ease-in-out infinite;
+            }
+            .skeleton-title {
+                width: 70%;
+                margin-bottom: 8px;
+                height: 16px;
+            }
+            .skeleton-meta {
+                width: 30%;
+            }
+
+            @keyframes pulse {
+                0%,
+                100% {
+                    opacity: 1;
+                }
+                50% {
+                    opacity: 0.4;
+                }
+            }
+
+            /* ---- FOOTER ---- */
+            .site-footer {
+                border-top: 1px solid var(--border);
+                padding: 40px 0;
+            }
+            .footer-inner {
+                display: flex;
+                align-items: flex-start;
+                justify-content: space-between;
+                gap: 24px;
+                flex-wrap: wrap;
+            }
+            .footer-name {
+                font-family: var(--font-display);
+                font-weight: 500;
+                font-size: 0.95rem;
+            }
+            .footer-links {
+                display: flex;
+                gap: 24px;
+                list-style: none;
+            }
+            .footer-links a {
+                font-size: 0.85rem;
+                color: var(--ink-secondary);
+                transition: color 0.2s ease;
+            }
+            .footer-links a:hover {
+                color: var(--ink);
+            }
+
+            /* ---- ANIMATIONS ---- */
+            @keyframes fadeUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            .reveal {
+                opacity: 0;
+                transform: translateY(16px);
+                transition:
+                    opacity 0.5s ease,
+                    transform 0.5s ease;
+            }
+            .reveal.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* ---- RESPONSIVE ---- */
+            @media (min-width: 768px) {
+                .projects-grid {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .project-card[data-project="perspectives"] {
+                    grid-column: 1 / -1;
+                }
+                .thesis-content {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 48px;
+                    align-items: start;
+                }
+            }
+
+            /* Mobile: diagram above text */
+            @media (max-width: 767px) {
+                .thesis-content {
+                    display: flex;
+                    flex-direction: column;
+                }
+                .connection-diagram {
+                    order: -1;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .nav-links {
+                    gap: 20px;
+                }
+                .nav-links a {
+                    font-size: 0.8rem;
+                }
+                .footer-inner {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav class="site-nav" id="siteNav">
+            <div class="nav-inner">
+                <a href="/" class="nav-name">Jamie Matthews</a>
+                <ul class="nav-links">
+                    <li>
+                        <a
+                            href="https://github.com/JamieM0"
+                            target="_blank"
+                            rel="noopener"
+                            >GitHub</a
+                        >
+                    </li>
+                    <li><a href="./contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <main>
+            <section class="hero container">
+                <h1 class="hero-title">
+                    Three projects in AI analysis, forecasting, and
+                    <em>personal context</em>.
+                </h1>
+                <p class="hero-description">
+                    I work on systems where AI personas debate structured
+                    questions, predictions are validated against real outcomes,
+                    and personal data stays under user control.
+                </p>
+            </section>
+
+            <section class="section container" id="projects">
+                <div class="section-label reveal">Projects</div>
+                <div class="projects-grid">
+                    <article
+                        class="project-card reveal"
+                        data-project="perspectives"
+                    >
+                        <h3 class="project-name">
+                            <a
+                                href="https://getperspectives.app"
+                                target="_blank"
+                                rel="noopener"
+                                >Perspectives</a
+                            >
+                        </h3>
+                        <p class="project-tagline">
+                            Multi-agent forecasting and decision analysis.
+                        </p>
+                        <div class="project-description">
+                            <p>
+                                Decisions under uncertainty benefit from
+                                structured analysis that surfaces competing
+                                considerations. Perspectives runs eight AI
+                                personas through a multi-phase debate: blind
+                                proposals, interrogation, discussion, and
+                                ranked-choice voting. The output is a single PDF
+                                report.
+                            </p>
+                            <p>
+                                Predictions are tracked against real outcomes
+                                and prediction market data. This feedback loop
+                                identifies which analytical approaches are
+                                well-calibrated and adjusts their influence in
+                                future analyses.
+                            </p>
+                        </div>
+                        <a
+                            href="https://getperspectives.app"
+                            class="project-link"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            getperspectives.app
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- UAW first (swapped) -->
+                    <article class="project-card reveal" data-project="wiki">
+                        <h3 class="project-name">
+                            <a
+                                href="https://universalautomation.wiki"
+                                target="_blank"
+                                rel="noopener"
+                                >Universal Automation Wiki</a
+                            >
+                        </h3>
+                        <p class="project-tagline">
+                            World model infrastructure.
+                        </p>
+                        <div class="project-description">
+                            <p>
+                                Predictions and analysis benefit from structured
+                                representations of how systems work. The
+                                Universal Automation Wiki models processes at
+                                every scale, from individual daily routines to
+                                company operations to government policy.
+                            </p>
+                            <p>
+                                Open source, intended as shared infrastructure.
+                            </p>
+                        </div>
+                        <a
+                            href="https://universalautomation.wiki"
+                            class="project-link"
+                            target="_blank"
+                            rel="noopener"
+                        >
+                            universalautomation.wiki
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+
+                    <!-- Dossier second (swapped) -->
+                    <article class="project-card reveal" data-project="dossier">
+                        <h3 class="project-name"><a href="#">Dossier</a></h3>
+                        <p class="project-tagline">
+                            Privacy-first personal context for AI interactions.
+                        </p>
+                        <div class="project-description">
+                            <p>
+                                AI interactions improve with personal context
+                                (goals, preferences, risk tolerance, topic
+                                boundaries), but that context should stay under
+                                user control. Dossier stores everything locally.
+                                Inferences are generated during sessions and
+                                discarded unless the user confirms them.
+                            </p>
+                            <p>
+                                Open source, to make the architecture
+                                verifiable.
+                            </p>
+                        </div>
+                        <a href="#" class="project-link">
+                            Coming Soon
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="thesis container" id="vision">
+                <div class="section-label reveal">How they connect</div>
+                <div class="thesis-content">
+                    <div class="thesis-text reveal">
+                        <p>
+                            The three projects address different layers of
+                            context for AI-assisted analysis. The Universal
+                            Automation Wiki provides structured representations
+                            of how systems work. Perspectives analyses what
+                            might happen within those systems through
+                            multi-agent debate. Dossier provides the personal
+                            context that determines what matters to the person
+                            asking.
+                        </p>
+                        <p>
+                            The long-term direction is an ecosystem where
+                            predictions draw on structured world models, are
+                            stress-tested through forced debate, and are
+                            contextualised to the individual. Each project is
+                            useful independently. The connections between them
+                            make the analysis more grounded.
+                        </p>
+                    </div>
+
+                    <div class="connection-diagram reveal">
+                        <div class="connection-title">
+                            Three layers of context
+                        </div>
+                        <div class="connection-layers">
+                            <div class="connection-layer">
+                                <div class="layer-indicator">
+                                    <i class="ph-duotone ph-globe-stand"></i>
+                                </div>
+                                <div>
+                                    <div class="layer-project">
+                                        Universal Automation Wiki
+                                    </div>
+                                    <div class="layer-description">
+                                        How systems work. Processes and
+                                        structures at every scale.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="connection-layer">
+                                <div class="layer-indicator">
+                                    <i class="ph-duotone ph-scales"></i>
+                                </div>
+                                <div>
+                                    <div class="layer-project">
+                                        Perspectives
+                                    </div>
+                                    <div class="layer-description">
+                                        What might happen. Analysis and
+                                        prediction through structured debate.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="connection-layer">
+                                <div class="layer-indicator">
+                                    <i class="ph-duotone ph-user"></i>
+                                </div>
+                                <div>
+                                    <div class="layer-project">Dossier</div>
+                                    <div class="layer-description">
+                                        Who is asking. Personal context, owned
+                                        and controlled by the user.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section container">
+                <div class="section-label reveal">Design decisions</div>
+                <div class="principles-grid">
+                    <div class="principle reveal">
+                        <div class="principle-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <div class="principle-title">
+                            Structured disagreement
+                        </div>
+                        <p class="principle-text">
+                            The debate architecture forces AI personas to
+                            challenge each other's reasoning through blind
+                            proposals and structured interrogation. Analysis
+                            from systems designed to disagree tends to surface
+                            considerations that a single model would not.
+                        </p>
+                    </div>
+
+                    <div class="principle reveal">
+                        <div class="principle-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <circle cx="12" cy="12" r="6"></circle>
+                                <circle cx="12" cy="12" r="2"></circle>
+                            </svg>
+                        </div>
+                        <div class="principle-title">
+                            Validated against reality
+                        </div>
+                        <p class="principle-text">
+                            Predictions are tracked against outcomes and
+                            prediction market data. This feedback identifies
+                            which analytical approaches are well-calibrated and
+                            which consistently over- or under-estimate.
+                        </p>
+                    </div>
+
+                    <div class="principle reveal">
+                        <div class="principle-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path
+                                    d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"
+                                ></path>
+                            </svg>
+                        </div>
+                        <div class="principle-title">User-controlled data</div>
+                        <p class="principle-text">
+                            Personal context makes AI more useful. The trade-off
+                            should be explicit. Dossier uses local-first
+                            architecture with consent-driven sharing and
+                            ephemeral inference by default.
+                        </p>
+                    </div>
+
+                    <div class="principle reveal">
+                        <div class="principle-icon">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <polyline points="16 18 22 12 16 6"></polyline>
+                                <polyline points="8 6 2 12 8 18"></polyline>
+                            </svg>
+                        </div>
+                        <div class="principle-title">
+                            Selectively open source
+                        </div>
+                        <p class="principle-text">
+                            Identity systems and world model infrastructure are
+                            open source to allow verification. The analytical
+                            engine is proprietary.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="writing-section container" id="writing">
+                <div class="section-label reveal">Writing</div>
+                <h2 class="section-heading reveal">Recent posts</h2>
+
+                <div class="writing-list reveal" id="writingList">
+                    <div class="writing-skeleton">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-meta"></div>
+                    </div>
+                    <div class="writing-skeleton">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-meta"></div>
+                    </div>
+                    <div class="writing-skeleton">
+                        <div class="skeleton-line skeleton-title"></div>
+                        <div class="skeleton-line skeleton-meta"></div>
+                    </div>
+                </div>
+
+                <div class="writing-load-more" id="writingLoadMore">
+                    <button id="loadMoreBtn">Next</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <div class="footer-inner">
+                    <span class="footer-name">Jamie Matthews</span>
+                    <ul class="footer-links">
+                        <li>
+                            <a
+                                href="https://getperspectives.app"
+                                target="_blank"
+                                rel="noopener"
+                                >Perspectives</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://blog.jmatthews.uk"
+                                target="_blank"
+                                rel="noopener"
+                                >Blog</a
+                            >
+                        </li>
+                        <li>
+                            <a
+                                href="https://github.com/JamieM0"
+                                target="_blank"
+                                rel="noopener"
+                                >GitHub</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            // Scroll reveal
+            const reveals = document.querySelectorAll(".reveal");
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            const siblings = [...reveals].filter(
+                                (el) =>
+                                    el.getBoundingClientRect().top <
+                                        window.innerHeight + 50 &&
+                                    !el.classList.contains("visible"),
+                            );
+                            entry.target.style.transitionDelay = `${siblings.indexOf(entry.target) * 0.06}s`;
+                            entry.target.classList.add("visible");
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                },
+                { threshold: 0.1, rootMargin: "0px 0px -40px 0px" },
+            );
+            reveals.forEach((el) => observer.observe(el));
+
+            // Nav shadow
+            const nav = document.getElementById("siteNav");
+            window.addEventListener(
+                "scroll",
+                () => {
+                    nav.classList.toggle("scrolled", window.scrollY > 10);
+                },
+                { passive: true },
+            );
+
+            // Smooth anchor scroll
+            document
+                .querySelectorAll('.nav-links a[href^="#"]')
+                .forEach((link) => {
+                    link.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        const target = document.querySelector(
+                            link.getAttribute("href"),
+                        );
+                        if (target) {
+                            window.scrollTo({
+                                top:
+                                    target.getBoundingClientRect().top +
+                                    window.scrollY -
+                                    80,
+                                behavior: "smooth",
+                            });
+                        }
+                    });
+                });
+
+            // ---- Hashnode blog integration ----
+            const HASHNODE_HOST = "blog.jmatthews.uk";
+            const HASHNODE_URL = "https://gql.hashnode.com/";
+            const PER_PAGE = 5;
+
+            const listEl = document.getElementById("writingList");
+            const loadMoreWrap = document.getElementById("writingLoadMore");
+            const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+            let cursor = null;
+            let hasMore = false;
+
+            function fmtDate(iso) {
+                return new Date(iso).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric",
+                });
+            }
+
+            function gqlBody(after) {
+                const afterArg = after ? `, after: "${after}"` : "";
+                return JSON.stringify({
+                    query: `{
+                    publication(host: "${HASHNODE_HOST}") {
+                        posts(first: ${PER_PAGE}${afterArg}) {
+                            edges {
+                                node {
+                                    title
+                                    brief
+                                    slug
+                                    url
+                                    publishedAt
+                                    readTimeInMinutes
+                                }
+                            }
+                            pageInfo { endCursor hasNextPage }
+                        }
+                    }
+                }`,
+                });
+            }
+
+            function postEl(post) {
+                const url = post.url || `https://${HASHNODE_HOST}/${post.slug}`;
+                const parts = [];
+                if (post.publishedAt) parts.push(fmtDate(post.publishedAt));
+                if (post.readTimeInMinutes)
+                    parts.push(`${post.readTimeInMinutes} min read`);
+
+                const a = document.createElement("a");
+                a.className = "writing-item";
+                a.href = url;
+                a.target = "_blank";
+                a.rel = "noopener";
+                a.innerHTML = `
+                <div class="writing-item-info">
+                    <div class="writing-item-title">${post.title}</div>
+                    <div class="writing-item-meta">${parts.join(" · ")}</div>
+                </div>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+                return a;
+            }
+
+            async function load(after) {
+                loadMoreBtn.disabled = true;
+                loadMoreBtn.textContent = "Loading...";
+
+                try {
+                    const res = await fetch(HASHNODE_URL, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: gqlBody(after),
+                    });
+                    const json = await res.json();
+                    const posts = json?.data?.publication?.posts;
+                    if (!posts) throw new Error("No data");
+
+                    const edges = posts.edges || [];
+                    const info = posts.pageInfo || {};
+
+                    if (!after) listEl.innerHTML = "";
+
+                    if (!edges.length && !after) {
+                        listEl.innerHTML =
+                            '<div class="writing-empty">No posts yet.</div>';
+                        loadMoreWrap.style.display = "none";
+                        return;
+                    }
+
+                    edges.forEach((e) => listEl.appendChild(postEl(e.node)));
+
+                    cursor = info.endCursor || null;
+                    hasMore = info.hasNextPage || false;
+
+                    loadMoreWrap.style.display = hasMore ? "block" : "none";
+                    loadMoreBtn.disabled = false;
+                    loadMoreBtn.textContent = "Next";
+                } catch (err) {
+                    console.error("Blog fetch error:", err);
+                    if (!after) {
+                        listEl.innerHTML = `<div class="writing-error">Could not load posts. Visit <a href="https://${HASHNODE_HOST}" target="_blank" rel="noopener">the blog</a> directly.</div>`;
+                    }
+                    loadMoreWrap.style.display = "none";
+                }
+            }
+
+            loadMoreBtn.addEventListener("click", () => {
+                if (hasMore && cursor) load(cursor);
+            });
+
+            load(null);
+        </script>
+    </body>
+</html>
